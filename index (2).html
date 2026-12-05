@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0e12">
+  <meta name="description" content="Portfólio de Devisson Santos Silva — desenvolvedor web em formação.">
+  <title>Devisson Santos Silva — Desenvolvedor Web</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+    :root{--bg:#0b0e12;--surface:#111820;--surface2:#151f29;--line:#26323c;--text:#edf2f4;--muted:#9aa8b2;--accent:#8bd8c2;--accent-soft:rgba(139,216,194,.11);--max:1120px}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:88px}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,Arial,sans-serif;line-height:1.65}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    .container{width:min(var(--max),calc(100% - 44px));margin:auto}
+    .nav{position:fixed;z-index:10;top:0;left:0;width:100%;border-bottom:1px solid transparent;transition:.25s;background:rgba(11,14,18,.72);backdrop-filter:blur(16px)}
+    .nav.scrolled{border-color:rgba(139,216,194,.14);background:rgba(11,14,18,.92)}
+    .nav-inner{height:76px;display:flex;align-items:center;justify-content:space-between}
+    .brand{font-weight:800;letter-spacing:-.7px;font-size:16px}
+    .brand span{color:var(--accent)}
+    .nav-links{display:flex;align-items:center;gap:28px;color:var(--muted);font-size:13px}
+    .nav-links a{transition:color .2s}
+    .nav-links a:hover{color:var(--accent)}
+    .menu-button{display:none;background:none;border:1px solid var(--line);border-radius:9px;color:var(--text);padding:7px 10px}
+    .hero{min-height:690px;display:grid;align-items:center;padding:140px 0 90px;position:relative;overflow:hidden}
+    .hero:after{content:"";position:absolute;width:480px;height:480px;right:-180px;top:100px;border:1px solid rgba(139,216,194,.12);border-radius:50%;box-shadow:0 0 0 55px rgba(139,216,194,.025),0 0 0 110px rgba(139,216,194,.018);pointer-events:none}
+    .hero-content{position:relative;z-index:1;max-width:790px}
+    .eyebrow{font:500 11px 'DM Mono',monospace;letter-spacing:2px;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:12px}
+    .eyebrow:before{content:"";width:28px;height:1px;background:var(--accent)}
+    h1{font-size:clamp(42px,7vw,76px);line-height:1.04;letter-spacing:-4px;margin:24px 0 20px;font-weight:800}
+    h1 span{color:var(--accent)}
+    .hero-copy{max-width:620px;color:var(--muted);font-size:17px;line-height:1.85;margin:0}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+    .button{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 18px;border-radius:7px;border:1px solid var(--line);font-size:13px;font-weight:700;transition:transform .2s,border-color .2s,background .2s}
+    .button:hover{transform:translateY(-2px);border-color:var(--accent)}
+    .button.primary{background:var(--accent);color:#0b1715;border-color:var(--accent)}
+    .button.primary:hover{background:#a2e7d3}
+    .hero-meta{display:flex;gap:24px;flex-wrap:wrap;margin-top:58px;color:var(--muted);font:11px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:1px}
+    .hero-meta span{display:flex;align-items:center;gap:8px}
+    .dot{width:6px;height:6px;background:var(--accent);border-radius:50%}
+    section.content-section{padding:100px 0;border-top:1px solid rgba(255,255,255,.06)}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:42px}
+    .section-kicker{font:11px 'DM Mono',monospace;color:var(--accent);letter-spacing:1.7px;text-transform:uppercase}
+    h2{font-size:clamp(29px,4vw,43px);line-height:1.15;letter-spacing:-1.8px;margin:10px 0 0}
+    .section-note{color:var(--muted);font-size:13px;max-width:310px}
+    .about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:70px}
+    .about-text{font-size:16px;color:#bdc8ce;line-height:1.95;margin:0}
+    .about-text strong{color:var(--text);font-weight:700}
+    .skills{display:flex;flex-wrap:wrap;gap:9px;margin-top:28px}
+    .tag{font:11px 'DM Mono',monospace;color:#c5d2d5;border:1px solid var(--line);background:rgba(255,255,255,.025);padding:8px 11px;border-radius:5px}
+    .focus-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:25px}
+    .focus-card h3{font-size:14px;margin:0 0 18px}
+    .focus-item{padding:13px 0;border-top:1px solid var(--line);display:flex;gap:14px;align-items:flex-start}
+    .focus-index{font:11px 'DM Mono',monospace;color:var(--accent);padding-top:3px}
+    .focus-item strong{display:block;font-size:13px}
+    .focus-item small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+    .projects-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .project-card{position:relative;overflow:hidden;border:1px solid var(--line);background:linear-gradient(145deg,#141e27,#0f151c);border-radius:10px;padding:25px;transition:transform .25s,border-color .25s,box-shadow .25s}
+    .project-card:hover{transform:translateY(-5px);border-color:rgba(139,216,194,.55);box-shadow:0 18px 45px rgba(0,0,0,.2)}
+    .project-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:35px}
+    .project-symbol{width:43px;height:43px;display:grid;place-items:center;border:1px solid rgba(139,216,194,.25);border-radius:9px;color:var(--accent);font:700 17px 'DM Mono',monospace;background:var(--accent-soft)}
+    .project-type{font:10px 'DM Mono',monospace;letter-spacing:1px;color:var(--muted);text-transform:uppercase}
+    .project-card h3{font-size:22px;letter-spacing:-.7px;margin:0 0 10px}
+    .project-card p{font-size:13px;color:var(--muted);line-height:1.8;min-height:72px;margin:0}
+    .stack{display:flex;gap:7px;flex-wrap:wrap;margin:20px 0 24px}
+    .stack span{font:10px 'DM Mono',monospace;color:#b9c7c9;background:#1b2a31;padding:6px 8px;border-radius:4px}
+    .project-link{font-size:12px;color:var(--accent);font-weight:700;display:inline-flex;align-items:center;gap:9px}
+    .project-link:hover{gap:14px}
+    .experience{display:grid;grid-template-columns:180px 1fr;gap:30px;border:1px solid var(--line);border-radius:10px;padding:28px;background:var(--surface)}
+    .experience-date{font:11px 'DM Mono',monospace;color:var(--accent);text-transform:uppercase;letter-spacing:1px}
+    .experience h3{font-size:17px;margin:0 0 8px}
+    .experience p{font-size:13px;color:var(--muted);margin:0;line-height:1.8}
+    .contact-box{border:1px solid var(--line);background:linear-gradient(120deg,#14221f,#111820 65%);border-radius:12px;padding:clamp(25px,5vw,54px);display:flex;justify-content:space-between;align-items:center;gap:35px}
+    .contact-box h2{max-width:560px}
+    .contact-box p{color:var(--muted);font-size:14px;max-width:530px;margin:14px 0 0}
+    footer{padding:30px 0;color:var(--muted);font-size:11px}
+    .footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center}
+    .footer-links{display:flex;gap:20px}
+    .footer-links a:hover{color:var(--accent)}
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+    @media(max-width:760px){
+      .nav-inner{height:68px}.menu-button{display:block}.nav-links{display:none;position:absolute;top:68px;left:0;width:100%;padding:18px 22px 22px;background:#0d131a;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:17px}.nav-links.open{display:flex}
+      .hero{min-height:630px;padding-top:125px}.hero:after{right:-300px;top:160px}h1{letter-spacing:-2.5px}
+      section.content-section{padding:76px 0}.section-head{display:block}.section-note{margin-top:15px}
+      .about-grid{grid-template-columns:1fr;gap:28px}.projects-grid{grid-template-columns:1fr}
+      .experience{grid-template-columns:1fr;gap:12px}.contact-box{align-items:flex-start;flex-direction:column}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*{transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <nav class="nav" aria-label="Navegação principal">
+    <div class="container nav-inner">
+      <a class="brand" href="#inicio">DEVISSON<span>.</span></a>
+      <button class="menu-button" id="menuButton" aria-label="Abrir menu" aria-expanded="false">Menu</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#sobre">Sobre</a><a href="#projetos">Projetos</a><a href="#trajetoria">Trajetória</a><a href="#contato">Contato</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero container" id="inicio">
+      <div class="hero-content reveal">
+        <div class="eyebrow">Portfólio pessoal · 2026</div>
+        <h1>Devisson Santos<br><span>Silva.</span></h1>
+        <p class="hero-copy">Desenvolvedor web em formação, interessado em criar experiências digitais úteis e funcionais. Estou construindo minha base em desenvolvimento front-end por meio de projetos práticos e aprendizado contínuo.</p>
+        <div class="actions">
+          <a class="button primary" href="#projetos">Explorar projetos <span aria-hidden="true">↗</span></a>
+          <a class="button" href="https://www.linkedin.com/in/devisson-santos-silva-20a462371/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a class="button" href="https://github.com/devissonbjj" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+        <div class="hero-meta">
+          <span><i class="dot"></i> Em aprendizado contínuo</span>
+          <span>HTML · CSS · JavaScript</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="sobre">
+      <div class="container reveal">
+        <div class="section-head">
+          <div><div class="section-kicker">01 / Sobre mim</div><h2>Aprender. Construir.<br>Melhorar sempre.</h2></div>
+          <p class="section-note">Uma trajetória em desenvolvimento, com foco em transformar conhecimento em projetos reais.</p>
+        </div>
+        <div class="about-grid">
+          <div>
+            <p class="about-text">Meu nome é <strong>Devisson Santos Silva</strong> e estou iniciando minha jornada no desenvolvimento web. Tenho explorado a criação de páginas e aplicações com tecnologias fundamentais da web, praticando estruturação, estilização e interatividade. Meu objetivo é evoluir como desenvolvedor, ampliar minhas habilidades e desenvolver soluções cada vez melhores.</p>
+            <div class="skills" aria-label="Tecnologias em estudo">
+              <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">GitHub</span><span class="tag">GitHub Pages</span><span class="tag">Design responsivo</span>
+            </div>
+          </div>
+          <aside class="focus-card">
+            <h3>Atualmente em foco</h3>
+            <div class="focus-item"><span class="focus-index">01</span><div><strong>Fundamentos web</strong><small>HTML semântico, CSS e JavaScript</small></div></div>
+            <div class="focus-item"><span class="focus-index">02</span><div><strong>Construção de projetos</strong><small>Prática, organização e resolução de problemas</small></div></div>
+            <div class="focus-item"><span class="focus-index">03</span><div><strong>Evolução técnica</strong><small>Aprender novas ferramentas passo a passo</small></div></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="projetos">
+      <div class="container reveal">
+        <div class="section-head">
+          <div><div class="section-kicker">02 / Projetos selecionados</div><h2>Projetos em prática.</h2></div>
+          <p class="section-note">Projetos pessoais desenvolvidos para praticar conceitos e construir experiência.</p>
+        </div>
+        <div class="projects-grid">
+          <article class="project-card">
+            <div class="project-top"><div class="project-symbol">T</div><span class="project-type">Projeto pessoal · 01</span></div>
+            <h3>Taskly — Gerenciador de tarefas</h3>
+            <p>Aplicação simples para organizar atividades do dia. Permite adicionar tarefas, marcar como concluídas, filtrar por status e acompanhar totais. Os dados ficam salvos no navegador.</p>
+            <div class="stack"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>LocalStorage</span></div>
+            <a class="project-link" href="https://github.com/devissonbjj/devissonbjj.github.io" target="_blank" rel="noopener noreferrer">Ver repositório <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="project-card">
+            <div class="project-top"><div class="project-symbol">+</div><span class="project-type">Próximo projeto</span></div>
+            <h3>Espaço para novos projetos</h3>
+            <p>Este portfólio será atualizado conforme novos projetos forem desenvolvidos. A ideia é registrar a evolução, apresentar novas tecnologias e compartilhar o processo de aprendizado.</p>
+            <div class="stack"><span>Em desenvolvimento</span><span>Novas ideias</span></div>
+            <a class="project-link" href="https://github.com/devissonbjj" target="_blank" rel="noopener noreferrer">Acompanhar no GitHub <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="trajetoria">
+      <div class="container reveal">
+        <div class="section-head">
+          <div><div class="section-kicker">03 / Trajetória</div><h2>Em construção.</h2></div>
+          <p class="section-note">Um registro honesto da etapa atual, sem experiências ou qualificações não confirmadas.</p>
+        </div>
+        <article class="experience">
+          <div class="experience-date">Atualidade</div>
+          <div><h3>Desenvolvimento web — Aprendizado independente</h3><p>Estudo dos fundamentos de HTML, CSS e JavaScript, com aplicação prática na criação do projeto Taskly e publicação de código no GitHub.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="content-section" id="contato">
+      <div class="container reveal">
+        <div class="contact-box">
+          <div>
+            <div class="section-kicker">04 / Contato</div>
+            <h2>Vamos nos conectar?</h2>
+            <p>Estou construindo minha jornada na tecnologia e aberto a trocar experiências, aprender com a comunidade e compartilhar meus projetos.</p>
+          </div>
+          <div class="actions">
+            <a class="button primary" href="https://www.linkedin.com/in/devisson-santos-silva-20a462371/" target="_blank" rel="noopener noreferrer">Meu LinkedIn ↗</a>
+            <a class="button" href="https://github.com/devissonbjj" target="_blank" rel="noopener noreferrer">Meu GitHub ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Devisson Santos Silva. Feito com dedicação.</span>
+      <div class="footer-links"><a href="https://www.linkedin.com/in/devisson-santos-silva-20a462371/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/devissonbjj" target="_blank" rel="noopener noreferrer">GitHub</a><a href="#inicio">Voltar ao topo ↑</a></div>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.querySelector('.nav');
+    const menuButton = document.querySelector('#menuButton');
+    const navLinks = document.querySelector('#navLinks');
+
+    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 12), { passive: true });
+    menuButton.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(isOpen));
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuButton.setAttribute('aria-expanded', 'false');
+    }));
+
+    document.querySelector('#year').textContent = new Date().getFullYear();
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
+  </script>
+</body>
+</html>
